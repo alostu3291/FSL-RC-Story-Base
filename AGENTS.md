@@ -181,6 +181,7 @@ that topic.
 | Build or debug LWC actions for the Field Service mobile app | `.cursor/skills/fsl-mobile-lwc/SKILL.md` |
 | Set up Field Service mobile login, settings and licensing | `docs/guides/fsl-mobile-setup.md` |
 | Revise a demo deck or replace its screenshots | `.cursor/skills/demo-deck-refresh/SKILL.md` |
+| Turn a demo recording into a voiceover video kit for Google Vids | `.cursor/skills/demo-video-vids-kit/SKILL.md` |
 
 Each skill has a **Quick Rules** section at the top for fast reference,
 and a **DO NOT** section listing critical safety constraints for that area.

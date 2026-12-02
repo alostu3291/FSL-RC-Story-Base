@@ -1,0 +1,105 @@
+{
+  "title": "Verdant video",
+  "video": "~/Downloads/Rev Cloud_Field Service - edited.mp4",
+  "output": "~/Downloads/Verdant Vids kit",
+  "captionColor": "1F4D3A",
+  "musicBrief": "warm, optimistic acoustic, about 100 BPM, major key, plucked guitar and soft keys, light percussion, a gentle lift about halfway, a soft resolved ending, no vocals.",
+  "beats": [
+    {
+      "start": 0,
+      "end": 5,
+      "caption": null,
+      "vo": "Verdant Pest Care: from first call to recurring revenue, on one platform."
+    },
+    {
+      "start": 5,
+      "end": 20,
+      "caption": "The day is planned before the truck starts",
+      "vo": "The technician's day is already scheduled and dispatched by Salesforce Field Service. One tap opens the next visit: a new caller, Laura Bennett, with ants in the kitchen and something buzzing out back."
+    },
+    {
+      "start": 20,
+      "end": 25,
+      "caption": "Walk in prepared",
+      "vo": "An AI brief tells the technician what to expect before they knock."
+    },
+    {
+      "start": 25,
+      "end": 45,
+      "caption": "Inspections that write themselves",
+      "vo": "The inspection is a guided walk-through, room by room. The technician just describes what they see, and AI turns it into a structured finding: pest, evidence and severity. No forms, no clipboards. As findings come in, Salesforce recommends the right plan in real time."
+    },
+    {
+      "start": 45,
+      "end": 54,
+      "caption": "Proof the customer can see",
+      "vo": "Photos attach to the finding, and AI reviews them to sharpen the note the customer will see."
+    },
+    {
+      "start": 54,
+      "end": 65,
+      "caption": "Every issue captured",
+      "vo": "Out in the yard, a wasp nest. It's logged in seconds and carried forward to the treatment visit, along with an offer to remove it."
+    },
+    {
+      "start": 65,
+      "end": 92,
+      "caption": "The right plan, priced for this home",
+      "vo": "Then Revenue Cloud takes over. The customer sees why a plan fits, compares Essential, Home Protection and Plus side by side, and gets a price for their home, adjusted for zone, home size and severity. No price sheets, no guesswork, no discounting on the fly."
+    },
+    {
+      "start": 92,
+      "end": 110,
+      "caption": "A branded proposal on the spot",
+      "vo": "In seconds, Verdant's branded proposal is generated from the quote: what we found, the plan, and the price. The customer reviews it right there on the porch."
+    },
+    {
+      "start": 110,
+      "end": 120,
+      "caption": "Signed and paid before the tech leaves",
+      "vo": "They sign with a finger and keep a card on file. Signed, paid, done. No paperwork, no follow-up calls, no lost deals."
+    },
+    {
+      "start": 120,
+      "end": 138,
+      "caption": "From quote to cash, automatically",
+      "vo": "Behind the scenes, Revenue Cloud turns the quote into an active order, and fulfillment creates the first treatment visit. The technician books it from real open slots, and an AI-written visit summary goes to the customer."
+    },
+    {
+      "start": 138,
+      "end": 148,
+      "caption": "One record, sales to service",
+      "vo": "The inspection closes out, and the first treatment is already on the schedule, every finding carried over. One record, sales to service."
+    },
+    {
+      "start": 148,
+      "end": 171,
+      "caption": "Treat what was found, prove what was done",
+      "vo": "On treatment day, the checklist is built from the inspection. The technician marks each finding treated and notes what they did, building a service record the customer and the office can trust."
+    },
+    {
+      "start": 171,
+      "end": 201,
+      "caption": "Every visit is a revenue opportunity",
+      "vo": "Found something new? One-time services are recommended from the findings, with the price up front. Wasp nest removal: approved. A new attic issue: sanitation, approved. It's billed on the next invoice automatically."
+    },
+    {
+      "start": 201,
+      "end": 226,
+      "caption": "Upgrade plans in the field, not over the phone",
+      "vo": "Plan upgrades happen here too. Home Protection, Plus, Termite and Mosquito, each with the new monthly price for this home. One tap amends the subscription, and Revenue Cloud handles the proration."
+    },
+    {
+      "start": 226,
+      "end": 235,
+      "caption": "Close the visit, start the relationship",
+      "vo": "Completing the visit starts the guarantees, the recurring visits and automatic invoicing. On to the next stop."
+    },
+    {
+      "start": 235,
+      "end": 242.23,
+      "caption": null,
+      "vo": "Verdant Pest Care. From first call to recurring revenue, powered by Salesforce Field Service and Revenue Cloud."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "source": "~/Downloads/Rev Cloud_Field Service.mp4",
+  "output": "~/Downloads/Rev Cloud_Field Service - edited.mp4",
+  "keep": [
+    {
+      "start": 0,
+      "end": 25
+    },
+    {
+      "start": 25,
+      "end": 95,
+      "speed": 1.75
+    },
+    {
+      "start": 95,
+      "end": 150
+    },
+    {
+      "start": 157,
+      "end": 175
+    },
+    {
+      "start": 175,
+      "end": 205,
+      "speed": 3
+    },
+    {
+      "start": 205,
+      "end": 240,
+      "speed": 1.5
+    },
+    {
+      "start": 240,
+      "end": 304
+    },
+    {
+      "start": 312,
+      "end": null
+    }
+  ],
+  "endHold": 2
+}
