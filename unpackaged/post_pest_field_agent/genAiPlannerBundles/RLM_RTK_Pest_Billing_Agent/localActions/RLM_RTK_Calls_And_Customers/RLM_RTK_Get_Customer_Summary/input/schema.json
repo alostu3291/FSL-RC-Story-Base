@@ -1,0 +1,16 @@
+{
+  "unevaluatedProperties": false,
+  "properties": {
+    "customer": {
+      "title": "Customer",
+      "description": "Customer name as it appears in Salesforce (for example Sam Patel) or an Account Id.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    }
+  },
+  "required": [
+    "customer"
+  ],
+  "lightning:type": "lightning__objectType"
+}

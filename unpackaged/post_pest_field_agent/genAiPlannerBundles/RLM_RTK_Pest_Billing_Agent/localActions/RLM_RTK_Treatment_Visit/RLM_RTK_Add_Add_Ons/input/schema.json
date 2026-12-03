@@ -1,0 +1,32 @@
+{
+  "unevaluatedProperties": false,
+  "properties": {
+    "visit": {
+      "title": "Visit",
+      "description": "The visit. When the user is on a Work Order or Service Appointment, pass currentRecordId; otherwise a work order or service appointment Id from an earlier result. Never ask the user for it.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "skus": {
+      "title": "SKUs",
+      "description": "Comma-separated add-on SKUs from get_add_on_options, for example RTK-WASP-NEST.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "approvedBy": {
+      "title": "Approved By",
+      "description": "Name of the customer who said yes to this on site. Ask them first.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    }
+  },
+  "required": [
+    "visit",
+    "skus",
+    "approvedBy"
+  ],
+  "lightning:type": "lightning__objectType"
+}

@@ -62,9 +62,10 @@ Claude (Salesforce Demo account) ──"SDO / IDO - HXL - Customizable" connecto
 ```
 
 1. Install the Headless 360 Surface Demo Connector QBrix in the org (it creates `HXLXDO`).
-2. `cci task run deploy_post_pest_mcp_hosted --org verdant` (needs `deploy_post_pest_mcp`). It adds
-   the 29 Verdant tools to `HXLXDO` next to its four HXL tools. Re-run it after reinstalling the
-   QBrix, which resets the server's tool list.
+2. `cci task run deploy_post_pest_mcp_actions --org verdant` (needs `deploy_post_pest_mcp`), then
+   `cci task run deploy_post_pest_mcp_hosted --org verdant`. Together they add the 29 Verdant tools to
+   `HXLXDO` next to its four HXL tools. Re-run the second after reinstalling the QBrix, which resets
+   the server's tool list.
 3. In the Demo Claude account, connect **SDO / IDO - HXL - Customizable** (Settings → Connectors)
    and log in to the org.
 4. Create a Project and paste `hosted_project_instructions.md` into its instructions.
@@ -73,8 +74,13 @@ Differences from the Mac server: no photo upload and no `reset_demo` tool (reset
 `reset-demo.command`), and `generate_proposal` and `place_order` return right away while Claude
 checks `get_proposal_status` and `get_order_status`. Each tool returns `success`, `error` and
 `result` (JSON with the same `...Local` Central-time labels). To change a tool, edit its
-`RLM_RTK_Mcp*` class and its entry in `unpackaged/post_pest_mcp_hosted/mcpServerDefinitions/HXLXDO.mcpServerDefinition`
+`RLM_RTK_Mcp*` class in `unpackaged/post_pest_mcp_actions/classes` and its entry in
+`unpackaged/post_pest_mcp_hosted/mcpServerDefinitions/HXLXDO.mcpServerDefinition`
 (API 67.0; deploy with the CCI task or the latest `sf` CLI).
+
+The same actions also power the Verdant Field Assistant agent in the Field Service mobile app's
+Agentforce panel; see "Field assistant in the Field Service app" in `docs/guides/pest-control-demo.md`.
+After changing an action class, rerun `scripts/build_pest_field_agent.py` and redeploy the agent too.
 
 ## Before and between demos
 

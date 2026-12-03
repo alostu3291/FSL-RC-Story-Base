@@ -1,0 +1,68 @@
+{
+  "unevaluatedProperties": false,
+  "properties": {
+    "visit": {
+      "title": "Visit",
+      "description": "The visit. When the user is on a Work Order or Service Appointment, pass currentRecordId; otherwise a work order or service appointment Id from an earlier result. Never ask the user for it.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "planSku": {
+      "title": "Plan SKU",
+      "description": "One of: RTK-ESSENTIAL, RTK-HOME-PROT, RTK-HOME-PROT-PLUS.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "squareFootage": {
+      "title": "Square Footage",
+      "description": "One of: Under2000, 2000to3500, Over3500.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "severity": {
+      "title": "Severity",
+      "description": "One of: Light, Moderate, Heavy.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "includeMosquito": {
+      "title": "Include Mosquito",
+      "description": "True to add the Mosquito plan.",
+      "lightning:type": "lightning__booleanType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "includeTermite": {
+      "title": "Include Termite",
+      "description": "True to add the Termite plan.",
+      "lightning:type": "lightning__booleanType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "propertyType": {
+      "title": "Property Type",
+      "description": "SingleFamily (default) or Townhome.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "overrideReason": {
+      "title": "Override Reason",
+      "description": "Required when the plan differs from the inspection's recommendation; why.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    }
+  },
+  "required": [
+    "visit",
+    "planSku",
+    "squareFootage",
+    "severity"
+  ],
+  "lightning:type": "lightning__objectType"
+}

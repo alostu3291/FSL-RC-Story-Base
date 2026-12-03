@@ -3,7 +3,7 @@
 > **Auto-generated** by `scripts/ai/generate_cci_reference.py` from `cumulusci.yml`.  
 > Do not edit manually — re-run the script after changing `cumulusci.yml`.
 
-**236 tasks** across **9 groups**.
+**239 tasks** across **9 groups**.
 
 ---
 
@@ -620,7 +620,7 @@
 
 ## Revenue Lifecycle Management
 
-*155 task(s)*
+*158 task(s)*
 
 ### `activate_and_deploy_expression_sets`
 
@@ -1046,6 +1046,18 @@
 
 ---
 
+### `deactivate_pest_billing_agent`
+
+**Description:** Deactivate the Verdant Pest Billing Agent (the Verdant Field Assistant once deploy_post_pest_field_agent has run) so its topics and actions can be redeployed. Run activate_pest_billing_agent afterwards.
+
+**Class:** `tasks.rlm_prompt_templates.DeactivateAgents`
+
+**Options:**
+
+- `api_names`: `RLM_RTK_Pest_Billing_Agent`
+
+---
+
 ### `deploy_agents`
 
 **Description:** Deploy Agentforce Agent Configurations
@@ -1380,6 +1392,18 @@
 
 ---
 
+### `deploy_post_pest_field_agent`
+
+**Description:** Turn the Verdant Pest Billing Agent into the Verdant Field Assistant, the Agentforce employee agent technicians use from the Agentforce panel on a work order in the Field Service mobile app. It keeps the bill questions topic and adds topics for calls and customers, the day and the visit, the inspection (including Einstein's photo check), the quote, signature and order, and the treatment visit. Each topic's actions are the RLM_RTK_Mcp* invocables, and they take the work order on screen as the visit. Deploys the RLM_RTK_Field_Assistant permission set. Rebuild the bundle with scripts/build_pest_field_agent.py. Requires deploy_post_pest_agent and deploy_post_pest_mcp_actions; deactivate the agent first (deactivate_pest_billing_agent).
+
+**Class:** `cumulusci.tasks.salesforce.Deploy`
+
+**Options:**
+
+- `path`: `unpackaged/post_pest_field_agent`
+
+---
+
 ### `deploy_post_pest_mcp`
 
 **Description:** Deploy the Verdant Field Assistant REST facade (POST /services/apexrest/verdant/assistant) that the mcp/verdant-field-assistant MCP server calls, so the pest storyline runs from an LLM with no Salesforce screens. RLM_RTK_AssistantApi dispatches each operation to the Apex the field flows use (FieldVisit, Inspection, FieldQuote, FieldAddOn, PlanChange, AI, BillExplainer, SignAndPay); RLM_RTK_Assistant adds caller intake (new customer plus a dispatched free inspection), re-service booking, the technician's schedule for a day and customer summaries; RLM_RTK_DemoReset archives assistant-created customers (Account.RLM_RTK_Demo_Run__c). Includes the RLM_RTK_Assistant permission set. Requires deploy_post_pest and deploy_post_docgen. Runs RLM_RTK_AssistantTest and RLM_RTK_AssistantApiTest.
@@ -1394,17 +1418,29 @@
 
 ---
 
+### `deploy_post_pest_mcp_actions`
+
+**Description:** Deploy the Verdant Field Assistant's invocable actions (RLM_RTK_Mcp*, one per tool, all calling RLM_RTK_AssistantApi through RLM_RTK_McpTool, which resolves today/tomorrow and customer names and labels times in Central), plus RLM_RTK_McpCheckPhotos, where Einstein checks each finding's latest photo against what the technician recorded. The hosted MCP server and the field assistant agent both use them. Requires deploy_post_pest_mcp. Runs RLM_RTK_McpToolTest and RLM_RTK_McpCheckPhotosTest.
+
+**Class:** `cumulusci.tasks.salesforce.Deploy`
+
+**Options:**
+
+- `path`: `unpackaged/post_pest_mcp_actions`
+- `test_level`: `RunSpecifiedTests`
+- `specified_tests`: `RLM_RTK_McpToolTest,RLM_RTK_McpCheckPhotosTest`
+
+---
+
 ### `deploy_post_pest_mcp_hosted`
 
-**Description:** Deploy the Verdant Field Assistant as tools on the hosted Salesforce MCP server HXLXDO, so the pest storyline runs from the Salesforce Demo Claude account through the "SDO / IDO - HXL - Customizable" connector with nothing running locally. Adds 29 invocable actions (RLM_RTK_Mcp*, one per tool, all calling RLM_RTK_AssistantApi through RLM_RTK_McpTool, which resolves today/tomorrow and customer names and labels times in Central) and the HXLXDO McpServerDefinition with its four HXL tools kept. Requires deploy_post_pest_mcp and the Headless 360 Surface Demo Connector QBrix (which creates HXLXDO); the definition replaces the server's tool list, so re-run this after reinstalling that QBrix. Runs RLM_RTK_McpToolTest.
+**Description:** Deploy the Verdant Field Assistant as tools on the hosted Salesforce MCP server HXLXDO, so the pest storyline runs from the Salesforce Demo Claude account through the "SDO / IDO - HXL - Customizable" connector with nothing running locally. Deploys the HXLXDO McpServerDefinition, listing the four HXL tools plus one tool per Verdant action. Requires deploy_post_pest_mcp_actions and the Headless 360 Surface Demo Connector QBrix (which creates HXLXDO); the definition replaces the server's tool list, so re-run this after reinstalling that QBrix.
 
 **Class:** `cumulusci.tasks.salesforce.Deploy`
 
 **Options:**
 
 - `path`: `unpackaged/post_pest_mcp_hosted`
-- `test_level`: `RunSpecifiedTests`
-- `specified_tests`: `RLM_RTK_McpToolTest`
 
 ---
 

@@ -1,0 +1,46 @@
+{
+  "unevaluatedProperties": false,
+  "properties": {
+    "customer": {
+      "title": "Customer",
+      "description": "Customer name as it appears in Salesforce (for example Sam Patel) or an Account Id.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "pest": {
+      "title": "Pest",
+      "description": "One of: Ants, Spiders, Cockroaches, Rodents, Termites, Mosquitoes, Wasps / Bees, Bed Bugs, Other.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "description": {
+      "title": "Description",
+      "description": "What the customer reports, in their words.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "day": {
+      "title": "Day",
+      "description": "Day as YYYY-MM-DD, or today / tomorrow. Central time.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "hour": {
+      "title": "Hour",
+      "description": "Start hour on the 24-hour clock, Central time (for example 10 or 14).",
+      "lightning:type": "lightning__integerType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    }
+  },
+  "required": [
+    "customer",
+    "pest",
+    "description"
+  ],
+  "lightning:type": "lightning__objectType"
+}

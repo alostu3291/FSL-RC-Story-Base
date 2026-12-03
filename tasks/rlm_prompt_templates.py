@@ -74,9 +74,11 @@ class ActivatePromptTemplates(BaseSalesforceApiTask):
 class ActivateAgents(BaseSalesforceApiTask):
     """Activate Agentforce agents with `sf agent activate`."""
 
+    command = "activate"
+
     task_options = {
         "api_names": {
-            "description": "Comma-separated Bot API names to activate.",
+            "description": "Comma-separated Bot API names.",
             "required": True,
         },
     }
@@ -88,7 +90,7 @@ class ActivateAgents(BaseSalesforceApiTask):
         for name in names:
             completed = subprocess.run(
                 [
-                    "sf", "agent", "activate",
+                    "sf", "agent", self.command,
                     "--api-name", name,
                     "--target-org", self.org_config.username,
                 ],
@@ -97,4 +99,10 @@ class ActivateAgents(BaseSalesforceApiTask):
             )
             if completed.returncode != 0:
                 raise CommandException(f"{name}: {completed.stderr.strip() or completed.stdout.strip()}")
-            self.logger.info(completed.stdout.strip().splitlines()[-1] if completed.stdout.strip() else f"{name}: activated")
+            self.logger.info(completed.stdout.strip().splitlines()[-1] if completed.stdout.strip() else f"{name}: {self.command}d")
+
+
+class DeactivateAgents(ActivateAgents):
+    """Deactivate Agentforce agents with `sf agent deactivate`; an active agent's topics and actions can't be redeployed."""
+
+    command = "deactivate"

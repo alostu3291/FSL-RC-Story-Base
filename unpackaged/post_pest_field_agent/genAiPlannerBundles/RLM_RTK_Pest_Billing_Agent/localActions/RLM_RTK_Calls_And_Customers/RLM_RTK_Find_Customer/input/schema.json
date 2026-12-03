@@ -1,0 +1,16 @@
+{
+  "unevaluatedProperties": false,
+  "properties": {
+    "search": {
+      "title": "Search",
+      "description": "Part of the customer's name.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    }
+  },
+  "required": [
+    "search"
+  ],
+  "lightning:type": "lightning__objectType"
+}

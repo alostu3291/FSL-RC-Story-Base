@@ -1,0 +1,70 @@
+{
+  "unevaluatedProperties": false,
+  "properties": {
+    "visit": {
+      "title": "Visit",
+      "description": "The visit. When the user is on a Work Order or Service Appointment, pass currentRecordId; otherwise a work order or service appointment Id from an earlier result. Never ask the user for it.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "zone": {
+      "title": "Zone",
+      "description": "One of: Exterior Perimeter, Garage, Kitchen, Bathrooms, Living Areas, Basement / Crawlspace, Attic, Yard.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "pest": {
+      "title": "Pest",
+      "description": "One of: Ants, Spiders, Cockroaches, Rodents, Termites, Mosquitoes, Wasps / Bees, Bed Bugs, Other.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "evidence": {
+      "title": "Evidence",
+      "description": "One of: Live Activity, Droppings, Damage, Nest, Entry Point, Standing Water, Wood-to-Soil Contact, Moisture.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "severity": {
+      "title": "Severity",
+      "description": "One of: Light, Moderate, Heavy.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "customerNote": {
+      "title": "Customer Note",
+      "description": "Plain-language note the customer sees on the proposal.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "internalNote": {
+      "title": "Internal Note",
+      "description": "Technician-only note.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "findingId": {
+      "title": "Finding Id",
+      "description": "Pass to update an existing finding instead of adding one.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    }
+  },
+  "required": [
+    "visit",
+    "zone",
+    "pest",
+    "evidence",
+    "severity",
+    "customerNote"
+  ],
+  "lightning:type": "lightning__objectType"
+}

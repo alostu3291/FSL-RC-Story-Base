@@ -94,14 +94,16 @@ Whole bundle missing or stale: use its CCI task, which carries the right options
 | post_pest_ai | `deploy_post_pest_ai`, `activate_pest_prompt_templates` |
 | post_pest_docgen | `deploy_post_pest_docgen`, `activate_docgen_templates`, `fix_pest_document_template_binaries` |
 | post_pest_agent | `deploy_agents_settings`, `deploy_post_pest_agent`, `assign_permission_sets -o api_names RLM_RTK_Pest_Billing_Agent`, `activate_pest_billing_agent` |
+| post_pest_mcp_actions | `deploy_post_pest_mcp_actions` (after `deploy_post_pest_mcp`) |
+| post_pest_field_agent | `deactivate_pest_billing_agent`, `deploy_post_pest_field_agent`, `assign_permission_sets -o api_names RLM_RTK_Field_Assistant`, `activate_pest_billing_agent` (after post_pest_agent and post_pest_mcp_actions; it turns the billing agent into the Verdant Field Assistant, so redeploying post_pest_agent alone drops the field topics) |
 | post_pest_brand | `deploy_post_pest_brand`, then activate the Verdant Pest Care theme in Setup → Themes and Branding (no API) |
 
 Order matters: `post_pest_sla` before `post_pest` (Apex references the process), `post_pest`
 before docgen (Quote roll-ups and inspection objects).
 
 An active agent rejects redeploys ("Cannot update record as Agent is Active"): run
-`sf agent deactivate --api-name RLM_RTK_Pest_Billing_Agent --target-org <username>`, deploy,
-then `activate_pest_billing_agent`.
+`deactivate_pest_billing_agent`, deploy, then `activate_pest_billing_agent`. After changing an
+`RLM_RTK_Mcp*` action or a field topic, rerun `python scripts/build_pest_field_agent.py` first.
 
 **Rebrand an existing org (Rentokil to Verdant).** Orgs deployed before the rebrand hold
 Rentokil-named records that a deploy doesn't rename. In order:

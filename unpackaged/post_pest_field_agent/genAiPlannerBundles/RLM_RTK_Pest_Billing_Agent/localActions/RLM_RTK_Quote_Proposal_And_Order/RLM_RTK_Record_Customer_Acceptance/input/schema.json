@@ -1,0 +1,46 @@
+{
+  "unevaluatedProperties": false,
+  "properties": {
+    "quoteId": {
+      "title": "Quote Id",
+      "description": "The quote Id from create_quote.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "signerName": {
+      "title": "Signer Name",
+      "description": "Full name of the customer signing.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "customerStatement": {
+      "title": "Customer Statement",
+      "description": "What the customer said to accept, in their words (for example Yes, let's do Home Protection).",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "cardLast4": {
+      "title": "Card Last 4",
+      "description": "Last four digits of the card on file, if given.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "cardBrand": {
+      "title": "Card Brand",
+      "description": "Card brand, for example Visa.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    }
+  },
+  "required": [
+    "quoteId",
+    "signerName",
+    "customerStatement"
+  ],
+  "lightning:type": "lightning__objectType"
+}

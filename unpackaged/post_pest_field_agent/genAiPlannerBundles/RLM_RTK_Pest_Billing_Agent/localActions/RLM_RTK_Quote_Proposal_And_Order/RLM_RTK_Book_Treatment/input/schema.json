@@ -1,0 +1,24 @@
+{
+  "unevaluatedProperties": false,
+  "properties": {
+    "appointmentId": {
+      "title": "Appointment Id",
+      "description": "The treatment's service appointment Id.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "startTime": {
+      "title": "Start Time",
+      "description": "A slot's startTime value exactly as find_treatment_slots returned it.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    }
+  },
+  "required": [
+    "appointmentId",
+    "startTime"
+  ],
+  "lightning:type": "lightning__objectType"
+}

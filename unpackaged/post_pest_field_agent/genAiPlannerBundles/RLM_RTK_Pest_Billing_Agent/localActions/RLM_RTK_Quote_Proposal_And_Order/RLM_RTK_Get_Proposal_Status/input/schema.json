@@ -1,0 +1,24 @@
+{
+  "unevaluatedProperties": false,
+  "properties": {
+    "quoteId": {
+      "title": "Quote Id",
+      "description": "The quote Id from create_quote.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "processId": {
+      "title": "Process Id",
+      "description": "The processId generate_proposal returned.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    }
+  },
+  "required": [
+    "quoteId",
+    "processId"
+  ],
+  "lightning:type": "lightning__objectType"
+}

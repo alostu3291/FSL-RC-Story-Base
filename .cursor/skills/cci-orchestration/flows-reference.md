@@ -362,7 +362,7 @@ Deploy persona metadata (profiles, permission set groups, permission sets) from 
 
 ### `prepare_pest`
 
-Deploy Verdant residential pest control demo: catalog, location-aware pricing context, Inspect and Quote field flow, Bloomingdale FSL foundation, Initial Service DRO handoff, and Verdant-branded proposal and invoice DocGen templates (when docgen=true). With einstein=true, adds the Einstein prompt templates behind the pest AI features (visit brief, photo and notes findings, plan explanation, product suggestions, visit summary); with agents=true, adds the Verdant Pest Billing Agent; with pest_mcp=true and docgen=true, adds the Verdant Field Assistant REST facade for the LLM / MCP demo. Requires fsl=true for Field Service metadata reused from prepare_fsl.
+Deploy Verdant residential pest control demo: catalog, location-aware pricing context, Inspect and Quote field flow, Bloomingdale FSL foundation, Initial Service DRO handoff, and Verdant-branded proposal and invoice DocGen templates (when docgen=true). With einstein=true, adds the Einstein prompt templates behind the pest AI features (visit brief, photo and notes findings, plan explanation, product suggestions, visit summary); with agents=true, adds the Verdant Pest Billing Agent; with pest_mcp=true and docgen=true, adds the Verdant Field Assistant REST facade for the LLM / MCP demo and its invocable actions; with agents=true as well, the billing agent becomes the Verdant Field Assistant in the Field Service mobile app's Agentforce panel. Requires fsl=true for Field Service metadata reused from prepare_fsl.
 
 **Steps:**
 
@@ -396,6 +396,12 @@ Deploy Verdant residential pest control demo: catalog, location-aware pricing co
 20. **task** `deploy_post_pest_mcp`  `when: project_config.project__custom__pest and project_config.project__custom__pest_mcp and project_config.project__custom__docgen`
 21. **task** `assign_permission_sets`  `when: project_config.project__custom__pest and project_config.project__custom__pest_mcp and project_config.project__custom__docgen`
    - `api_names`: `['RLM_RTK_Assistant']`
+22. **task** `deploy_post_pest_mcp_actions`  `when: project_config.project__custom__pest and project_config.project__custom__pest_mcp and project_config.project__custom__docgen`
+23. **task** `deactivate_pest_billing_agent`  `when: project_config.project__custom__pest and project_config.project__custom__agents and project_config.project__custom__pest_mcp and project_config.project__custom__docgen`
+24. **task** `deploy_post_pest_field_agent`  `when: project_config.project__custom__pest and project_config.project__custom__agents and project_config.project__custom__pest_mcp and project_config.project__custom__docgen`
+25. **task** `assign_permission_sets`  `when: project_config.project__custom__pest and project_config.project__custom__agents and project_config.project__custom__pest_mcp and project_config.project__custom__docgen`
+   - `api_names`: `['RLM_RTK_Field_Assistant']`
+26. **task** `activate_pest_billing_agent`  `when: project_config.project__custom__pest and project_config.project__custom__agents and project_config.project__custom__pest_mcp and project_config.project__custom__docgen`
 
 ---
 

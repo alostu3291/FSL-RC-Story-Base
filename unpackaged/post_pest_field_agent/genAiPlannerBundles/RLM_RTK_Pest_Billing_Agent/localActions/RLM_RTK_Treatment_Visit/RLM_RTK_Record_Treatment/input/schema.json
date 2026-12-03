@@ -1,0 +1,40 @@
+{
+  "unevaluatedProperties": false,
+  "properties": {
+    "visit": {
+      "title": "Visit",
+      "description": "The visit. When the user is on a Work Order or Service Appointment, pass currentRecordId; otherwise a work order or service appointment Id from an earlier result. Never ask the user for it.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "findingId": {
+      "title": "Finding Id",
+      "description": "The finding's Id from get_treatment_checklist.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "status": {
+      "title": "Status",
+      "description": "One of: Treated, Needs Follow-up, Open.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "note": {
+      "title": "Note",
+      "description": "What was done, in plain language for the visit summary.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    }
+  },
+  "required": [
+    "visit",
+    "findingId",
+    "status",
+    "note"
+  ],
+  "lightning:type": "lightning__objectType"
+}

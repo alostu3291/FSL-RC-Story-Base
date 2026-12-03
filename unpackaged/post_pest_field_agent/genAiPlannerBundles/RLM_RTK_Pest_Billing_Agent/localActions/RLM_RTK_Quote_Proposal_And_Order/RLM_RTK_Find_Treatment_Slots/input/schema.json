@@ -1,0 +1,16 @@
+{
+  "unevaluatedProperties": false,
+  "properties": {
+    "appointmentId": {
+      "title": "Appointment Id",
+      "description": "The treatment's service appointment Id (treatmentAppointmentId from get_order_status).",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    }
+  },
+  "required": [
+    "appointmentId"
+  ],
+  "lightning:type": "lightning__objectType"
+}

@@ -1,0 +1,74 @@
+{
+  "unevaluatedProperties": false,
+  "properties": {
+    "name": {
+      "title": "Name",
+      "description": "Caller's full name.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "street": {
+      "title": "Street",
+      "description": "Street address of the property, for example 218 Maple Ridge Dr.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "description": {
+      "title": "Description",
+      "description": "What the caller is seeing, in their words, for the technician.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "day": {
+      "title": "Day",
+      "description": "Day as YYYY-MM-DD, or today / tomorrow. Central time.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "hour": {
+      "title": "Hour",
+      "description": "Start hour on the 24-hour clock, Central time (for example 10 or 14).",
+      "lightning:type": "lightning__integerType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "phone": {
+      "title": "Phone",
+      "description": "Caller's phone number.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "email": {
+      "title": "Email",
+      "description": "Caller's email address.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "city": {
+      "title": "City",
+      "description": "Defaults to Bloomingdale.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "postalCode": {
+      "title": "Postal Code",
+      "description": "Defaults to 60108.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    }
+  },
+  "required": [
+    "name",
+    "street",
+    "description"
+  ],
+  "lightning:type": "lightning__objectType"
+}
