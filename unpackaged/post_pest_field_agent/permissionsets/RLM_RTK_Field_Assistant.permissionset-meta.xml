@@ -5,10 +5,6 @@
         <enabled>true</enabled>
     </agentAccesses>
     <classAccesses>
-        <apexClass>RLM_RTK_AgentPhotoCard</apexClass>
-        <enabled>true</enabled>
-    </classAccesses>
-    <classAccesses>
         <apexClass>RLM_RTK_McpAddAddOns</apexClass>
         <enabled>true</enabled>
     </classAccesses>

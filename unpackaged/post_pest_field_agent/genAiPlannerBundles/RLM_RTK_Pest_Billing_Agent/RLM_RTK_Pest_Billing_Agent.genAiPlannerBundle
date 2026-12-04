@@ -434,7 +434,7 @@
             <sortOrder>2</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>When the technician wants to add or take photos, call Add photos. It shows a card in the chat with an Add photo button on each finding; don't repeat the findings in text. Say: tap Add photo on each finding, then tell me check my photos.</description>
+            <description>When the technician wants to add or take photos, call Get visit status. If it has a quoteId, say the visit is already quoted, so Inspect &amp; Quote opens on the proposal and photos can't be added any more. Otherwise call Get Inspection and list the findings that have no photos yet, one line each (zone and pest, no Ids). Photos are taken in the inspection walk, not in this chat: say tap Inspect &amp; Quote, then Add photos on each finding, and come back and say check my photos.</description>
             <developerName>Instruction4</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 4</masterLabel>
@@ -493,7 +493,7 @@
             <functionName>RLM_RTK_Check_Photos</functionName>
         </localActionLinks>
         <localActionLinks>
-            <functionName>RLM_RTK_Add_Photos</functionName>
+            <functionName>RLM_RTK_Inspection_Visit_Status</functionName>
         </localActionLinks>
         <localActions>
             <fullName>RLM_RTK_Record_Finding</fullName>
@@ -532,16 +532,16 @@
             <progressIndicatorMessage>Einstein is looking at the photos ...</progressIndicatorMessage>
         </localActions>
         <localActions>
-            <fullName>RLM_RTK_Add_Photos</fullName>
-            <description>Shows the visit's findings in the chat with an Add photo button on each, so the technician takes or picks photos for them.</description>
-            <developerName>RLM_RTK_Add_Photos</developerName>
-            <invocationTarget>RLM_RTK_AgentPhotoCard</invocationTarget>
+            <fullName>RLM_RTK_Inspection_Visit_Status</fullName>
+            <description>Where a visit stands: stage (start, walk, customer, order), inspection, quote, signature, order, timing.</description>
+            <developerName>RLM_RTK_Inspection_Visit_Status</developerName>
+            <invocationTarget>RLM_RTK_McpGetVisitStatus</invocationTarget>
             <invocationTargetType>apex</invocationTargetType>
             <isConfirmationRequired>false</isConfirmationRequired>
             <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
-            <localDeveloperName>Add_Photos</localDeveloperName>
-            <masterLabel>Add photos</masterLabel>
-            <progressIndicatorMessage>Getting the findings ready for photos ...</progressIndicatorMessage>
+            <localDeveloperName>Inspection_Visit_Status</localDeveloperName>
+            <masterLabel>Get visit status</masterLabel>
+            <progressIndicatorMessage>Reading this visit ...</progressIndicatorMessage>
         </localActions>
         <localDeveloperName>Inspection_And_Photos</localDeveloperName>
         <masterLabel>Inspection and Photos</masterLabel>
@@ -584,7 +584,7 @@
         <description>Price and quote the recommended plan from the inspection, generate the proposal, record the customer's signature, place the order and book the first treatment.</description>
         <developerName>RLM_RTK_Quote_Proposal_And_Order</developerName>
         <genAiPluginInstructions>
-            <description>Before Create Quote, if no finding in Get Inspection has photos, ask once whether the technician wants to add photos first (say: tell me add photos). If they say go ahead, quote.</description>
+            <description>Before Create Quote, if no finding in Get Inspection has photos, ask once whether the technician wants to add photos first: once there's a quote, Inspect &amp; Quote opens on the proposal and photos can't be added. If they say go ahead, quote.</description>
             <developerName>Instruction1</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 1</masterLabel>
@@ -922,7 +922,7 @@
             <sortOrder>3</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>To add after photos, call Add photos; it shows a card with an Add photo button on each finding. To check them, call Check photos with stage After. NoPestSeen on an after photo is good news: the area looks clear.</description>
+            <description>After photos are taken in the treatment checklist, not in this chat: say tap Treatment, then Add after photos on each finding. To check them, call Check photos with stage After. NoPestSeen on an after photo is good news: the area looks clear.</description>
             <developerName>Instruction5</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 5</masterLabel>
@@ -977,9 +977,6 @@
         </localActionLinks>
         <localActionLinks>
             <functionName>RLM_RTK_Treatment_Check_Photos</functionName>
-        </localActionLinks>
-        <localActionLinks>
-            <functionName>RLM_RTK_Treatment_Add_Photos</functionName>
         </localActionLinks>
         <localActionLinks>
             <functionName>RLM_RTK_Treatment_Visit_Status</functionName>
@@ -1070,18 +1067,6 @@
             <localDeveloperName>Treatment_Check_Photos</localDeveloperName>
             <masterLabel>Check photos</masterLabel>
             <progressIndicatorMessage>Einstein is looking at the photos ...</progressIndicatorMessage>
-        </localActions>
-        <localActions>
-            <fullName>RLM_RTK_Treatment_Add_Photos</fullName>
-            <description>Shows the visit's findings in the chat with an Add photo button on each, so the technician takes or picks photos for them.</description>
-            <developerName>RLM_RTK_Treatment_Add_Photos</developerName>
-            <invocationTarget>RLM_RTK_AgentPhotoCard</invocationTarget>
-            <invocationTargetType>apex</invocationTargetType>
-            <isConfirmationRequired>false</isConfirmationRequired>
-            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
-            <localDeveloperName>Treatment_Add_Photos</localDeveloperName>
-            <masterLabel>Add photos</masterLabel>
-            <progressIndicatorMessage>Getting the findings ready for photos ...</progressIndicatorMessage>
         </localActions>
         <localActions>
             <fullName>RLM_RTK_Treatment_Visit_Status</fullName>

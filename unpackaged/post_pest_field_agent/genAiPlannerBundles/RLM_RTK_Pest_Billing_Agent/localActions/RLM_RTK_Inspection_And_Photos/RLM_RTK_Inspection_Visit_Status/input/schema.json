@@ -7,13 +7,6 @@
       "lightning:type": "lightning__textType",
       "lightning:isPII": false,
       "copilotAction:isUserInput": false
-    },
-    "stage": {
-      "title": "Stage",
-      "description": "Before or After. Leave empty: inspection visits take Before photos, treatment visits After photos.",
-      "lightning:type": "lightning__textType",
-      "lightning:isPII": false,
-      "copilotAction:isUserInput": false
     }
   },
   "required": [

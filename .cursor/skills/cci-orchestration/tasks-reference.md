@@ -1394,15 +1394,13 @@
 
 ### `deploy_post_pest_field_agent`
 
-**Description:** Turn the Verdant Pest Billing Agent into the Verdant Field Assistant, the Agentforce employee agent technicians use from the Agentforce panel on a work order in the Field Service mobile app. It keeps the bill questions topic and adds topics for calls and customers, the day and the visit, the inspection (including Einstein's photo check), the quote, signature and order, and the treatment visit. Each topic's actions are the RLM_RTK_Mcp* invocables, and they take the work order on screen as the visit. Its Add photos action (RLM_RTK_AgentPhotoCard) returns the Lightning type RLM_RTK_Photo_Card, which the agent draws with the rlmRtkAgentPhotoCard LWC, with an Add photo button on each finding. Deploys the RLM_RTK_Field_Assistant permission set. Rebuild the bundle with scripts/build_pest_field_agent.py. Requires deploy_post_pest_agent and deploy_post_pest_mcp_actions; deactivate the agent first (deactivate_pest_billing_agent). Runs RLM_RTK_AgentPhotoCardTest.
+**Description:** Turn the Verdant Pest Billing Agent into the Verdant Field Assistant, the Agentforce employee agent technicians use from the Agentforce panel on a work order in the Field Service mobile app. It keeps the bill questions topic and adds topics for calls and customers, the day and the visit, the inspection (including Einstein's photo check), the quote, signature and order, and the treatment visit. Each topic's actions are the RLM_RTK_Mcp* invocables, and they take the work order on screen as the visit. Deploys the RLM_RTK_Field_Assistant permission set. Rebuild the bundle with scripts/build_pest_field_agent.py. Requires deploy_post_pest_agent and deploy_post_pest_mcp_actions; deactivate the agent first (deactivate_pest_billing_agent).
 
 **Class:** `cumulusci.tasks.salesforce.Deploy`
 
 **Options:**
 
 - `path`: `unpackaged/post_pest_field_agent`
-- `test_level`: `RunSpecifiedTests`
-- `specified_tests`: `RLM_RTK_AgentPhotoCardTest`
 
 ---
 
