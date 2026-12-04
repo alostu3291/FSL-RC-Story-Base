@@ -383,12 +383,18 @@
             <developerName>utterance5</developerName>
             <language xsi:nil="true"/>
             <masterLabel>utterance 5</masterLabel>
-            <utterance>That's the walk, what does Salesforce recommend?</utterance>
+            <utterance>I've added my photos</utterance>
         </aiPluginUtterances>
         <aiPluginUtterances>
             <developerName>utterance6</developerName>
             <language xsi:nil="true"/>
             <masterLabel>utterance 6</masterLabel>
+            <utterance>That's the walk, what does Salesforce recommend?</utterance>
+        </aiPluginUtterances>
+        <aiPluginUtterances>
+            <developerName>utterance7</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>utterance 7</masterLabel>
             <utterance>Check my photos</utterance>
         </aiPluginUtterances>
         <canEscalate>false</canEscalate>
@@ -544,74 +550,81 @@
         <description>Price and quote the recommended plan from the inspection, generate the proposal, record the customer's signature, place the order and book the first treatment.</description>
         <developerName>RLM_RTK_Quote_Proposal_And_Order</developerName>
         <genAiPluginInstructions>
-            <description>Before Create Quote, read the recommendation with Get Inspection and ask for the home size if you don't know it (Under2000, 2000to3500 or Over3500). Use the recommended plan, severity and add-on plans unless the technician chooses otherwise; then pass their reason as overrideReason.</description>
+            <description>Before Create Quote, if no finding in Get Inspection has photos, ask once whether the technician wants to add photos first with Add photos in Inspect &amp; Quote: the inspection walk closes once the quote exists. If they say go ahead, quote.</description>
             <developerName>Instruction1</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 1</masterLabel>
             <sortOrder>0</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>After Create Quote, read back the monthly total, the one-time Initial Service and why, from the result. Then Generate Proposal.</description>
+            <description>Before Create Quote, read the recommendation with Get Inspection and ask for the home size if you don't know it (Under2000, 2000to3500 or Over3500). Use the recommended plan, severity and add-on plans unless the technician chooses otherwise; then pass their reason as overrideReason.</description>
             <developerName>Instruction2</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 2</masterLabel>
             <sortOrder>1</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>If the proposal status is Generating, say it's being prepared and check Get Proposal Status once each time the user asks. Don't call it more than once per message.</description>
+            <description>After Create Quote, read back the monthly total, the one-time Initial Service and why, from the result. Then Generate Proposal.</description>
             <developerName>Instruction3</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 3</masterLabel>
             <sortOrder>2</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Record Customer Acceptance only after the customer has seen the plan and the price and said yes in this conversation; pass their name and their words.</description>
+            <description>If the proposal status is Generating, say it's being prepared and check Get Proposal Status once each time the user asks. Don't call it more than once per message.</description>
             <developerName>Instruction4</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 4</masterLabel>
             <sortOrder>3</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>After Place Order, say fulfillment is creating the treatment visit (up to two minutes). Check Get Order Status once each time the user asks. When it returns a treatmentAppointmentId, call Find Treatment Slots, offer two or three times, then Book Treatment with the startTime exactly as returned.</description>
+            <description>Record Customer Acceptance only after the customer has seen the plan and the price and said yes in this conversation; pass their name and their words.</description>
             <developerName>Instruction5</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 5</masterLabel>
             <sortOrder>4</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Take the quoteId from Get Visit Status or Create Quote. Never ask the user for an Id.</description>
+            <description>After Place Order, say fulfillment is creating the treatment visit (up to two minutes). Check Get Order Status once each time the user asks. When it returns a treatmentAppointmentId, call Find Treatment Slots, offer two or three times, then Book Treatment with the startTime exactly as returned.</description>
             <developerName>Instruction6</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 6</masterLabel>
             <sortOrder>5</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>When the user is on a Work Order or Service Appointment record, currentRecordId is the visit they mean: pass it as the visit without asking. Use Get Visit Status on it to learn the customer, the inspection, the quote and the order.</description>
+            <description>Take the quoteId from Get Visit Status or Create Quote. Never ask the user for an Id.</description>
             <developerName>Instruction7</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 7</masterLabel>
             <sortOrder>6</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Every fact you state (customer, plan, price, time, coverage, guarantee) comes from an action result in this conversation. Never invent or calculate a price, a date or whether something is covered.</description>
+            <description>When the user is on a Work Order or Service Appointment record, currentRecordId is the visit they mean: pass it as the visit without asking. Use Get Visit Status on it to learn the customer, the inspection, the quote and the order.</description>
             <developerName>Instruction8</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 8</masterLabel>
             <sortOrder>7</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Each action returns success, error and result. If success is false, explain the error in plain words and offer the next step; don't retry unchanged. result is JSON: quote the ...Local times (Central), never UTC values, and never show record Ids.</description>
+            <description>Every fact you state (customer, plan, price, time, coverage, guarantee) comes from an action result in this conversation. Never invent or calculate a price, a date or whether something is covered.</description>
             <developerName>Instruction9</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 9</masterLabel>
             <sortOrder>8</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Keep replies short for a technician standing in a customer's home: a one-line answer first, then short bullets. Money as returned, with /mo for monthly plans.</description>
+            <description>Each action returns success, error and result. If success is false, explain the error in plain words and offer the next step; don't retry unchanged. result is JSON: quote the ...Local times (Central), never UTC values, and never show record Ids.</description>
             <developerName>Instruction10</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 10</masterLabel>
             <sortOrder>9</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Keep replies short for a technician standing in a customer's home: a one-line answer first, then short bullets. Money as returned, with /mo for monthly plans.</description>
+            <developerName>Instruction11</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 11</masterLabel>
+            <sortOrder>10</sortOrder>
         </genAiPluginInstructions>
         <language>en_US</language>
         <localActionLinks>

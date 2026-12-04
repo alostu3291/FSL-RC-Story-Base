@@ -127,6 +127,7 @@ TOPICS = [
             "Mouse droppings along the garage wall and a gap under the side door",
             "There's a wasp nest under the back deck about fist sized",
             "Spiders in the basement corners, light",
+            "I've added my photos",
             "That's the walk, what does Salesforce recommend?",
             "Check my photos",
         ],
@@ -167,6 +168,9 @@ TOPICS = [
             "When can we do the first treatment?",
         ],
         "instructions": [
+            "Before Create Quote, if no finding in Get Inspection has photos, ask once whether the technician "
+            "wants to add photos first with Add photos in Inspect & Quote: the inspection walk closes once the "
+            "quote exists. If they say go ahead, quote.",
             "Before Create Quote, read the recommendation with Get Inspection and ask for the home size if "
             "you don't know it (Under2000, 2000to3500 or Over3500). Use the recommended plan, severity and "
             "add-on plans unless the technician chooses otherwise; then pass their reason as overrideReason.",
