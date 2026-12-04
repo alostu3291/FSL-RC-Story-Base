@@ -359,28 +359,40 @@
             <developerName>utterance1</developerName>
             <language xsi:nil="true"/>
             <masterLabel>utterance 1</masterLabel>
-            <utterance>Ants along the kitchen baseboard, live trail, moderate</utterance>
+            <utterance>We have ants trailing along the kitchen counter by the sink, live activity, moderate</utterance>
         </aiPluginUtterances>
         <aiPluginUtterances>
             <developerName>utterance2</developerName>
             <language xsi:nil="true"/>
             <masterLabel>utterance 2</masterLabel>
-            <utterance>Wasp nest under the back deck</utterance>
+            <utterance>Mouse droppings along the garage wall and a gap under the side door</utterance>
         </aiPluginUtterances>
         <aiPluginUtterances>
             <developerName>utterance3</developerName>
             <language xsi:nil="true"/>
             <masterLabel>utterance 3</masterLabel>
-            <utterance>Check my photos</utterance>
+            <utterance>There's a wasp nest under the back deck about fist sized</utterance>
         </aiPluginUtterances>
         <aiPluginUtterances>
             <developerName>utterance4</developerName>
             <language xsi:nil="true"/>
             <masterLabel>utterance 4</masterLabel>
-            <utterance>Does Einstein agree with the kitchen finding?</utterance>
+            <utterance>Spiders in the basement corners, light</utterance>
+        </aiPluginUtterances>
+        <aiPluginUtterances>
+            <developerName>utterance5</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>utterance 5</masterLabel>
+            <utterance>That's the walk, what does Salesforce recommend?</utterance>
+        </aiPluginUtterances>
+        <aiPluginUtterances>
+            <developerName>utterance6</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>utterance 6</masterLabel>
+            <utterance>Check my photos</utterance>
         </aiPluginUtterances>
         <canEscalate>false</canEscalate>
-        <description>Record what the technician finds on the inspection walk as findings, read the findings and Salesforce's plan recommendation, and have Einstein check the finding photos against what was recorded.</description>
+        <description>On a Pest Inspection visit: whenever the technician describes something they see or find (pests, live activity, droppings, a nest, damage, an entry point, moisture), record it as a finding. Also reads the findings and Salesforce's plan recommendation, and has Einstein check the finding photos against what was recorded. Use this, not Treatment Visit, for anything seen during an inspection.</description>
         <developerName>RLM_RTK_Inspection_And_Photos</developerName>
         <genAiPluginInstructions>
             <description>Turn each thing the technician describes into one finding with Record Finding: pick the zone, pest, evidence and severity from their words using only the allowed values, and write a one-sentence customer note in plain language. Several things means one call each. Confirm each in one line, for example Kitchen: Ants, Live Activity, Moderate.</description>
@@ -494,7 +506,7 @@
         <localDeveloperName>Inspection_And_Photos</localDeveloperName>
         <masterLabel>Inspection and Photos</masterLabel>
         <pluginType>Topic</pluginType>
-        <scope>Record and check inspection findings. Don't quote, price or change plans.</scope>
+        <scope>Record and check inspection findings. Don't quote, price, treat or add services.</scope>
     </localTopics>
     <localTopics>
         <fullName>RLM_RTK_Quote_Proposal_And_Order</fullName>
@@ -805,78 +817,97 @@
             <developerName>utterance3</developerName>
             <language xsi:nil="true"/>
             <masterLabel>utterance 3</masterLabel>
-            <utterance>There's a wasp nest by the garage, what would that cost?</utterance>
+            <utterance>Set bait stations in the garage and sealed the side door gap</utterance>
         </aiPluginUtterances>
         <aiPluginUtterances>
             <developerName>utterance4</developerName>
             <language xsi:nil="true"/>
             <masterLabel>utterance 4</masterLabel>
-            <utterance>They want termite coverage too</utterance>
+            <utterance>The customer wants the wasp nest removed too, what would that cost?</utterance>
         </aiPluginUtterances>
         <aiPluginUtterances>
             <developerName>utterance5</developerName>
             <language xsi:nil="true"/>
             <masterLabel>utterance 5</masterLabel>
+            <utterance>Chris approved the wasp nest removal</utterance>
+        </aiPluginUtterances>
+        <aiPluginUtterances>
+            <developerName>utterance6</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>utterance 6</masterLabel>
+            <utterance>They want termite coverage too</utterance>
+        </aiPluginUtterances>
+        <aiPluginUtterances>
+            <developerName>utterance7</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>utterance 7</masterLabel>
             <utterance>Check my after photos</utterance>
         </aiPluginUtterances>
         <canEscalate>false</canEscalate>
-        <description>On a treatment visit: walk the treatment checklist and record each finding's treatment, offer one-time add-ons, change or upgrade the plan, and check after photos.</description>
+        <description>Only on a treatment visit for a customer who already has a plan (Initial Pest Treatment, a maintenance visit or a re-service): the technician says what work they did (treated, sprayed, baited, sealed), asks for the treatment checklist, asks what an extra one-time service would cost, or wants to change the plan. Not for describing pests seen on a Pest Inspection.</description>
         <developerName>RLM_RTK_Treatment_Visit</developerName>
         <genAiPluginInstructions>
-            <description>Walk the Get Treatment Checklist findings. As the technician describes the work, call Record Treatment for each finding: Treated, Needs Follow-up or Open, with a plain note for the visit summary.</description>
+            <description>First call Get visit status with the visit. If canInspect is true, this is an inspection visit: don't record treatments or offer add-ons. Record what the technician describes as a finding with Record finding instead, then confirm it in one line.</description>
             <developerName>Instruction1</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 1</masterLabel>
             <sortOrder>0</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>For a one-time job (wasp nest, rodent entry points, attic clean-up, bed bugs), call Get Add-on Options and offer it with its price. Call Add Add-ons only after the customer says yes; pass their name as approvedBy.</description>
+            <description>Walk the Get Treatment Checklist findings. As the technician describes the work, call Record Treatment for each finding: Treated, Needs Follow-up or Open, with a plain note for the visit summary.</description>
             <developerName>Instruction2</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 2</masterLabel>
             <sortOrder>1</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>For something the plan doesn't cover or a better tier, call Get Plan Options and explain the new monthly price. Call Change Plan only after the customer says yes; pass their name as approvedBy.</description>
+            <description>For a one-time job (wasp nest, rodent entry points, attic clean-up, bed bugs), call Get Add-on Options and offer it with its price. Call Add Add-ons only after the customer says yes; pass their name as approvedBy.</description>
             <developerName>Instruction3</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 3</masterLabel>
             <sortOrder>2</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>For after photos, call Check photos with stage After. NoPestSeen on an after photo is good news: the area looks clear.</description>
+            <description>For something the plan doesn't cover or a better tier, call Get Plan Options and explain the new monthly price. Call Change Plan only after the customer says yes; pass their name as approvedBy.</description>
             <developerName>Instruction4</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 4</masterLabel>
             <sortOrder>3</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>When the user is on a Work Order or Service Appointment record, currentRecordId is the visit they mean: pass it as the visit without asking. Use Get Visit Status on it to learn the customer, the inspection, the quote and the order.</description>
+            <description>For after photos, call Check photos with stage After. NoPestSeen on an after photo is good news: the area looks clear.</description>
             <developerName>Instruction5</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 5</masterLabel>
             <sortOrder>4</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Every fact you state (customer, plan, price, time, coverage, guarantee) comes from an action result in this conversation. Never invent or calculate a price, a date or whether something is covered.</description>
+            <description>When the user is on a Work Order or Service Appointment record, currentRecordId is the visit they mean: pass it as the visit without asking. Use Get Visit Status on it to learn the customer, the inspection, the quote and the order.</description>
             <developerName>Instruction6</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 6</masterLabel>
             <sortOrder>5</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Each action returns success, error and result. If success is false, explain the error in plain words and offer the next step; don't retry unchanged. result is JSON: quote the ...Local times (Central), never UTC values, and never show record Ids.</description>
+            <description>Every fact you state (customer, plan, price, time, coverage, guarantee) comes from an action result in this conversation. Never invent or calculate a price, a date or whether something is covered.</description>
             <developerName>Instruction7</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 7</masterLabel>
             <sortOrder>6</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Keep replies short for a technician standing in a customer's home: a one-line answer first, then short bullets. Money as returned, with /mo for monthly plans.</description>
+            <description>Each action returns success, error and result. If success is false, explain the error in plain words and offer the next step; don't retry unchanged. result is JSON: quote the ...Local times (Central), never UTC values, and never show record Ids.</description>
             <developerName>Instruction8</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 8</masterLabel>
             <sortOrder>7</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Keep replies short for a technician standing in a customer's home: a one-line answer first, then short bullets. Money as returned, with /mo for monthly plans.</description>
+            <developerName>Instruction9</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 9</masterLabel>
+            <sortOrder>8</sortOrder>
         </genAiPluginInstructions>
         <language>en_US</language>
         <localActionLinks>
@@ -899,6 +930,12 @@
         </localActionLinks>
         <localActionLinks>
             <functionName>RLM_RTK_Treatment_Check_Photos</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>RLM_RTK_Treatment_Visit_Status</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>RLM_RTK_Treatment_Record_Finding</functionName>
         </localActionLinks>
         <localActions>
             <fullName>RLM_RTK_Get_Treatment_Checklist</fullName>
@@ -983,6 +1020,30 @@
             <localDeveloperName>Treatment_Check_Photos</localDeveloperName>
             <masterLabel>Check photos</masterLabel>
             <progressIndicatorMessage>Einstein is looking at the photos ...</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>RLM_RTK_Treatment_Visit_Status</fullName>
+            <description>Where a visit stands: stage (start, walk, customer, order), inspection, quote, signature, order, timing.</description>
+            <developerName>RLM_RTK_Treatment_Visit_Status</developerName>
+            <invocationTarget>RLM_RTK_McpGetVisitStatus</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Treatment_Visit_Status</localDeveloperName>
+            <masterLabel>Get visit status</masterLabel>
+            <progressIndicatorMessage>Reading this visit ...</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>RLM_RTK_Treatment_Record_Finding</fullName>
+            <description>Records one inspection finding. Returns all findings plus Salesforce's plan recommendation.</description>
+            <developerName>RLM_RTK_Treatment_Record_Finding</developerName>
+            <invocationTarget>RLM_RTK_McpRecordFinding</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Treatment_Record_Finding</localDeveloperName>
+            <masterLabel>Record finding</masterLabel>
+            <progressIndicatorMessage>Recording the finding ...</progressIndicatorMessage>
         </localActions>
         <localDeveloperName>Treatment_Visit</localDeveloperName>
         <masterLabel>Treatment Visit</masterLabel>

@@ -116,15 +116,19 @@ TOPICS = [
     {
         "name": "Inspection_And_Photos",
         "label": "Inspection and Photos",
-        "description": "Record what the technician finds on the inspection walk as findings, read the "
-        "findings and Salesforce's plan recommendation, and have Einstein check the finding photos against "
-        "what was recorded.",
-        "scope": "Record and check inspection findings. Don't quote, price or change plans.",
+        "description": "On a Pest Inspection visit: whenever the technician describes something they see or "
+        "find (pests, live activity, droppings, a nest, damage, an entry point, moisture), record it as a "
+        "finding. Also reads the findings and Salesforce's plan recommendation, and has Einstein check the "
+        "finding photos against what was recorded. Use this, not Treatment Visit, for anything seen during "
+        "an inspection.",
+        "scope": "Record and check inspection findings. Don't quote, price, treat or add services.",
         "utterances": [
-            "Ants along the kitchen baseboard, live trail, moderate",
-            "Wasp nest under the back deck",
+            "We have ants trailing along the kitchen counter by the sink, live activity, moderate",
+            "Mouse droppings along the garage wall and a gap under the side door",
+            "There's a wasp nest under the back deck about fist sized",
+            "Spiders in the basement corners, light",
+            "That's the walk, what does Salesforce recommend?",
             "Check my photos",
-            "Does Einstein agree with the kitchen finding?",
         ],
         "instructions": [
             "Turn each thing the technician describes into one finding with Record Finding: pick the zone, "
@@ -196,18 +200,25 @@ TOPICS = [
     {
         "name": "Treatment_Visit",
         "label": "Treatment Visit",
-        "description": "On a treatment visit: walk the treatment checklist and record each finding's "
-        "treatment, offer one-time add-ons, change or upgrade the plan, and check after photos.",
+        "description": "Only on a treatment visit for a customer who already has a plan (Initial Pest "
+        "Treatment, a maintenance visit or a re-service): the technician says what work they did (treated, "
+        "sprayed, baited, sealed), asks for the treatment checklist, asks what an extra one-time service "
+        "would cost, or wants to change the plan. Not for describing pests seen on a Pest Inspection.",
         "scope": "Record treatments and, with the customer's yes, add add-ons or change plans with "
         "Salesforce pricing. Never calculate or discount a price.",
         "utterances": [
             "What do I need to treat today?",
             "Treated the kitchen baseboards with gel bait",
-            "There's a wasp nest by the garage, what would that cost?",
+            "Set bait stations in the garage and sealed the side door gap",
+            "The customer wants the wasp nest removed too, what would that cost?",
+            "Chris approved the wasp nest removal",
             "They want termite coverage too",
             "Check my after photos",
         ],
         "instructions": [
+            "First call Get visit status with the visit. If canInspect is true, this is an inspection visit: "
+            "don't record treatments or offer add-ons. Record what the technician describes as a finding with "
+            "Record finding instead, then confirm it in one line.",
             "Walk the Get Treatment Checklist findings. As the technician describes the work, call Record "
             "Treatment for each finding: Treated, Needs Follow-up or Open, with a plain note for the visit "
             "summary.",
@@ -227,6 +238,8 @@ TOPICS = [
             ("Get_Plan_Options", "RLM_RTK_McpGetPlanOptions", "Pricing plan options ..."),
             ("Change_Plan", "RLM_RTK_McpChangePlan", "Changing the plan in Revenue Cloud ..."),
             ("Treatment_Check_Photos", "RLM_RTK_McpCheckPhotos", "Einstein is looking at the photos ..."),
+            ("Treatment_Visit_Status", "RLM_RTK_McpGetVisitStatus", "Reading this visit ..."),
+            ("Treatment_Record_Finding", "RLM_RTK_McpRecordFinding", "Recording the finding ..."),
         ],
     },
 ]
