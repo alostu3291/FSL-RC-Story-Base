@@ -1,0 +1,28 @@
+<template>
+    <article class="card">
+        <header>
+            <p class="title">{title}</p>
+            <p class="progress">{progress}</p>
+        </header>
+        <ul>
+            <template for:each={findings} for:item="f">
+                <li key={f.findingId}>
+                    <div class="what">
+                        <span class="label">{f.label}</span>
+                        <template lwc:if={f.hasPhotos}>
+                            <span class="count">✓ {f.countLabel}</span>
+                        </template>
+                    </div>
+                    <c-rlm-rtk-photo-capture
+                        record-id={f.findingId}
+                        stage={stage}
+                        label="Add photo"
+                        data-id={f.findingId}
+                        onuploaded={handleUploaded}
+                    ></c-rlm-rtk-photo-capture>
+                </li>
+            </template>
+        </ul>
+        <p class="hint">When you're done, say "check my photos".</p>
+    </article>
+</template>
