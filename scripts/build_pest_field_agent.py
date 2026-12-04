@@ -17,6 +17,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 ACTION_CLASSES = ROOT / "unpackaged/post_pest_mcp_actions/classes"
+AGENT_CLASSES = ROOT / "unpackaged/post_pest_field_agent/classes"
 BILLING_BUNDLE = ROOT / "unpackaged/post_pest_agent/genAiPlannerBundles/RLM_RTK_Pest_Billing_Agent"
 AGENT = "RLM_RTK_Pest_Billing_Agent"
 OUT = ROOT / "unpackaged/post_pest_field_agent/genAiPlannerBundles" / AGENT
@@ -123,6 +124,8 @@ TOPICS = [
         "an inspection.",
         "scope": "Record and check inspection findings. Don't quote, price, treat or add services.",
         "utterances": [
+            "I want to add photos",
+            "Let me take pictures of the findings",
             "We have ants trailing along the kitchen counter by the sink, live activity, moderate",
             "Mouse droppings along the garage wall and a gap under the side door",
             "There's a wasp nest under the back deck about fist sized",
@@ -139,8 +142,10 @@ TOPICS = [
             "To correct a finding, pass its findingId from Get Inspection.",
             "When the technician says the walk is done, give Salesforce's plan recommendation from the last "
             "result in one sentence.",
-            "Photos are added with Add photos on the inspection walk, not in this chat. When asked about "
-            "photos, call Check Photos (zone if they name one). For each check: Agrees means say Einstein "
+            "When the technician wants to add or take photos, call Add photos. It shows a card in the chat "
+            "with an Add photo button on each finding; don't repeat the findings in text. Say: tap Add photo "
+            "on each finding, then tell me check my photos.",
+            "When asked to check photos, call Check photos (zone if they name one). For each check: Agrees means say Einstein "
             "agrees and quote its observation; Differs means list the differences and ask whether to update "
             "the finding; NoPestSeen means Einstein saw no pest sign, so suggest a closer photo; Unavailable "
             "means Einstein couldn't read it. Mention findings without photos.",
@@ -151,6 +156,7 @@ TOPICS = [
             ("Record_Finding", "RLM_RTK_McpRecordFinding", "Recording the finding ..."),
             ("Get_Inspection", "RLM_RTK_McpGetInspection", "Reading the findings ..."),
             ("Check_Photos", "RLM_RTK_McpCheckPhotos", "Einstein is looking at the photos ..."),
+            ("Add_Photos", "RLM_RTK_AgentPhotoCard", "Getting the findings ready for photos ..."),
         ],
     },
     {
@@ -169,8 +175,7 @@ TOPICS = [
         ],
         "instructions": [
             "Before Create Quote, if no finding in Get Inspection has photos, ask once whether the technician "
-            "wants to add photos first with Add photos in Inspect & Quote: the inspection walk closes once the "
-            "quote exists. If they say go ahead, quote.",
+            "wants to add photos first (say: tell me add photos). If they say go ahead, quote.",
             "Before Create Quote, read the recommendation with Get Inspection and ask for the home size if "
             "you don't know it (Under2000, 2000to3500 or Over3500). Use the recommended plan, severity and "
             "add-on plans unless the technician chooses otherwise; then pass their reason as overrideReason.",
@@ -231,7 +236,8 @@ TOPICS = [
             "their name as approvedBy.",
             "For something the plan doesn't cover or a better tier, call Get Plan Options and explain the new "
             "monthly price. Call Change Plan only after the customer says yes; pass their name as approvedBy.",
-            "For after photos, call Check photos with stage After. NoPestSeen on an after photo is "
+            "To add after photos, call Add photos; it shows a card with an Add photo button on each finding. "
+            "To check them, call Check photos with stage After. NoPestSeen on an after photo is "
             "good news: the area looks clear.",
         ],
         "actions": [
@@ -242,6 +248,7 @@ TOPICS = [
             ("Get_Plan_Options", "RLM_RTK_McpGetPlanOptions", "Pricing plan options ..."),
             ("Change_Plan", "RLM_RTK_McpChangePlan", "Changing the plan in Revenue Cloud ..."),
             ("Treatment_Check_Photos", "RLM_RTK_McpCheckPhotos", "Einstein is looking at the photos ..."),
+            ("Treatment_Add_Photos", "RLM_RTK_AgentPhotoCard", "Getting the findings ready for photos ..."),
             ("Treatment_Visit_Status", "RLM_RTK_McpGetVisitStatus", "Reading this visit ..."),
             ("Treatment_Record_Finding", "RLM_RTK_McpRecordFinding", "Recording the finding ..."),
         ],
@@ -266,11 +273,13 @@ def attribute(attrs, name):
 
 
 def read_action(class_name):
-    source = (ACTION_CLASSES / f"{class_name}.cls").read_text()
+    path = ACTION_CLASSES / f"{class_name}.cls"
+    source = (path if path.exists() else AGENT_CLASSES / f"{class_name}.cls").read_text()
     method = re.search(r"@InvocableMethod\((.*?)\)\s*public static", source, re.S)
+    request = re.search(r"public class Request \{(.*?)\n    \}", source, re.S).group(1)
     fields = []
     for attrs, apex_type, name in re.findall(
-        r"@InvocableVariable\((.*?)\)\s*public (\w+) (\w+);", source, re.S
+        r"@InvocableVariable\((.*?)\)\s*public (\w+) (\w+);", request, re.S
     ):
         fields.append({
             "name": name,
@@ -335,6 +344,25 @@ OUTPUT_SCHEMA = {
     },
     "lightning:type": "lightning__objectType",
 }
+
+
+PHOTO_CARD_OUTPUT = {
+    "unevaluatedProperties": False,
+    "properties": {
+        "card": {
+            "title": "Photo Card",
+            "description": "The findings, each with an Add photo button, shown to the technician.",
+            "lightning:type": "c__RLM_RTK_Photo_Card",
+            "lightning:isPII": False,
+            "copilotAction:isDisplayable": True,
+            "copilotAction:isUsedByPlanner": True,
+        },
+        "error": OUTPUT_SCHEMA["properties"]["error"],
+    },
+    "lightning:type": "lightning__objectType",
+}
+
+OUTPUT_OVERRIDES = {"RLM_RTK_AgentPhotoCard": PHOTO_CARD_OUTPUT}
 
 
 def write_json(path, data):
@@ -455,7 +483,7 @@ def main():
             })
             folder = OUT / "localActions" / topic_name / full_name
             write_json(folder / "input/schema.json", input_schema(action["fields"]))
-            write_json(folder / "output/schema.json", OUTPUT_SCHEMA)
+            write_json(folder / "output/schema.json", OUTPUT_OVERRIDES.get(class_name, OUTPUT_SCHEMA))
         topics_xml.append(topic_xml(topic, actions))
         links.append(topic_name)
 

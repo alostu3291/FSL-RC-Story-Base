@@ -359,42 +359,54 @@
             <developerName>utterance1</developerName>
             <language xsi:nil="true"/>
             <masterLabel>utterance 1</masterLabel>
-            <utterance>We have ants trailing along the kitchen counter by the sink, live activity, moderate</utterance>
+            <utterance>I want to add photos</utterance>
         </aiPluginUtterances>
         <aiPluginUtterances>
             <developerName>utterance2</developerName>
             <language xsi:nil="true"/>
             <masterLabel>utterance 2</masterLabel>
-            <utterance>Mouse droppings along the garage wall and a gap under the side door</utterance>
+            <utterance>Let me take pictures of the findings</utterance>
         </aiPluginUtterances>
         <aiPluginUtterances>
             <developerName>utterance3</developerName>
             <language xsi:nil="true"/>
             <masterLabel>utterance 3</masterLabel>
-            <utterance>There's a wasp nest under the back deck about fist sized</utterance>
+            <utterance>We have ants trailing along the kitchen counter by the sink, live activity, moderate</utterance>
         </aiPluginUtterances>
         <aiPluginUtterances>
             <developerName>utterance4</developerName>
             <language xsi:nil="true"/>
             <masterLabel>utterance 4</masterLabel>
-            <utterance>Spiders in the basement corners, light</utterance>
+            <utterance>Mouse droppings along the garage wall and a gap under the side door</utterance>
         </aiPluginUtterances>
         <aiPluginUtterances>
             <developerName>utterance5</developerName>
             <language xsi:nil="true"/>
             <masterLabel>utterance 5</masterLabel>
-            <utterance>I've added my photos</utterance>
+            <utterance>There's a wasp nest under the back deck about fist sized</utterance>
         </aiPluginUtterances>
         <aiPluginUtterances>
             <developerName>utterance6</developerName>
             <language xsi:nil="true"/>
             <masterLabel>utterance 6</masterLabel>
-            <utterance>That's the walk, what does Salesforce recommend?</utterance>
+            <utterance>Spiders in the basement corners, light</utterance>
         </aiPluginUtterances>
         <aiPluginUtterances>
             <developerName>utterance7</developerName>
             <language xsi:nil="true"/>
             <masterLabel>utterance 7</masterLabel>
+            <utterance>I've added my photos</utterance>
+        </aiPluginUtterances>
+        <aiPluginUtterances>
+            <developerName>utterance8</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>utterance 8</masterLabel>
+            <utterance>That's the walk, what does Salesforce recommend?</utterance>
+        </aiPluginUtterances>
+        <aiPluginUtterances>
+            <developerName>utterance9</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>utterance 9</masterLabel>
             <utterance>Check my photos</utterance>
         </aiPluginUtterances>
         <canEscalate>false</canEscalate>
@@ -422,46 +434,53 @@
             <sortOrder>2</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Photos are added with Add photos on the inspection walk, not in this chat. When asked about photos, call Check Photos (zone if they name one). For each check: Agrees means say Einstein agrees and quote its observation; Differs means list the differences and ask whether to update the finding; NoPestSeen means Einstein saw no pest sign, so suggest a closer photo; Unavailable means Einstein couldn't read it. Mention findings without photos.</description>
+            <description>When the technician wants to add or take photos, call Add photos. It shows a card in the chat with an Add photo button on each finding; don't repeat the findings in text. Say: tap Add photo on each finding, then tell me check my photos.</description>
             <developerName>Instruction4</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 4</masterLabel>
             <sortOrder>3</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Einstein's view is a second opinion. Never change a finding because of it without the technician's yes; then call Record Finding with that findingId.</description>
+            <description>When asked to check photos, call Check photos (zone if they name one). For each check: Agrees means say Einstein agrees and quote its observation; Differs means list the differences and ask whether to update the finding; NoPestSeen means Einstein saw no pest sign, so suggest a closer photo; Unavailable means Einstein couldn't read it. Mention findings without photos.</description>
             <developerName>Instruction5</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 5</masterLabel>
             <sortOrder>4</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>When the user is on a Work Order or Service Appointment record, currentRecordId is the visit they mean: pass it as the visit without asking. Use Get Visit Status on it to learn the customer, the inspection, the quote and the order.</description>
+            <description>Einstein's view is a second opinion. Never change a finding because of it without the technician's yes; then call Record Finding with that findingId.</description>
             <developerName>Instruction6</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 6</masterLabel>
             <sortOrder>5</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Every fact you state (customer, plan, price, time, coverage, guarantee) comes from an action result in this conversation. Never invent or calculate a price, a date or whether something is covered.</description>
+            <description>When the user is on a Work Order or Service Appointment record, currentRecordId is the visit they mean: pass it as the visit without asking. Use Get Visit Status on it to learn the customer, the inspection, the quote and the order.</description>
             <developerName>Instruction7</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 7</masterLabel>
             <sortOrder>6</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Each action returns success, error and result. If success is false, explain the error in plain words and offer the next step; don't retry unchanged. result is JSON: quote the ...Local times (Central), never UTC values, and never show record Ids.</description>
+            <description>Every fact you state (customer, plan, price, time, coverage, guarantee) comes from an action result in this conversation. Never invent or calculate a price, a date or whether something is covered.</description>
             <developerName>Instruction8</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 8</masterLabel>
             <sortOrder>7</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Keep replies short for a technician standing in a customer's home: a one-line answer first, then short bullets. Money as returned, with /mo for monthly plans.</description>
+            <description>Each action returns success, error and result. If success is false, explain the error in plain words and offer the next step; don't retry unchanged. result is JSON: quote the ...Local times (Central), never UTC values, and never show record Ids.</description>
             <developerName>Instruction9</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 9</masterLabel>
             <sortOrder>8</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Keep replies short for a technician standing in a customer's home: a one-line answer first, then short bullets. Money as returned, with /mo for monthly plans.</description>
+            <developerName>Instruction10</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 10</masterLabel>
+            <sortOrder>9</sortOrder>
         </genAiPluginInstructions>
         <language>en_US</language>
         <localActionLinks>
@@ -472,6 +491,9 @@
         </localActionLinks>
         <localActionLinks>
             <functionName>RLM_RTK_Check_Photos</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>RLM_RTK_Add_Photos</functionName>
         </localActionLinks>
         <localActions>
             <fullName>RLM_RTK_Record_Finding</fullName>
@@ -508,6 +530,18 @@
             <localDeveloperName>Check_Photos</localDeveloperName>
             <masterLabel>Check photos</masterLabel>
             <progressIndicatorMessage>Einstein is looking at the photos ...</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>RLM_RTK_Add_Photos</fullName>
+            <description>Shows the visit's findings in the chat with an Add photo button on each, so the technician takes or picks photos for them.</description>
+            <developerName>RLM_RTK_Add_Photos</developerName>
+            <invocationTarget>RLM_RTK_AgentPhotoCard</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Add_Photos</localDeveloperName>
+            <masterLabel>Add photos</masterLabel>
+            <progressIndicatorMessage>Getting the findings ready for photos ...</progressIndicatorMessage>
         </localActions>
         <localDeveloperName>Inspection_And_Photos</localDeveloperName>
         <masterLabel>Inspection and Photos</masterLabel>
@@ -550,7 +584,7 @@
         <description>Price and quote the recommended plan from the inspection, generate the proposal, record the customer's signature, place the order and book the first treatment.</description>
         <developerName>RLM_RTK_Quote_Proposal_And_Order</developerName>
         <genAiPluginInstructions>
-            <description>Before Create Quote, if no finding in Get Inspection has photos, ask once whether the technician wants to add photos first with Add photos in Inspect &amp; Quote: the inspection walk closes once the quote exists. If they say go ahead, quote.</description>
+            <description>Before Create Quote, if no finding in Get Inspection has photos, ask once whether the technician wants to add photos first (say: tell me add photos). If they say go ahead, quote.</description>
             <developerName>Instruction1</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 1</masterLabel>
@@ -888,7 +922,7 @@
             <sortOrder>3</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>For after photos, call Check photos with stage After. NoPestSeen on an after photo is good news: the area looks clear.</description>
+            <description>To add after photos, call Add photos; it shows a card with an Add photo button on each finding. To check them, call Check photos with stage After. NoPestSeen on an after photo is good news: the area looks clear.</description>
             <developerName>Instruction5</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 5</masterLabel>
@@ -943,6 +977,9 @@
         </localActionLinks>
         <localActionLinks>
             <functionName>RLM_RTK_Treatment_Check_Photos</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>RLM_RTK_Treatment_Add_Photos</functionName>
         </localActionLinks>
         <localActionLinks>
             <functionName>RLM_RTK_Treatment_Visit_Status</functionName>
@@ -1033,6 +1070,18 @@
             <localDeveloperName>Treatment_Check_Photos</localDeveloperName>
             <masterLabel>Check photos</masterLabel>
             <progressIndicatorMessage>Einstein is looking at the photos ...</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>RLM_RTK_Treatment_Add_Photos</fullName>
+            <description>Shows the visit's findings in the chat with an Add photo button on each, so the technician takes or picks photos for them.</description>
+            <developerName>RLM_RTK_Treatment_Add_Photos</developerName>
+            <invocationTarget>RLM_RTK_AgentPhotoCard</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Treatment_Add_Photos</localDeveloperName>
+            <masterLabel>Add photos</masterLabel>
+            <progressIndicatorMessage>Getting the findings ready for photos ...</progressIndicatorMessage>
         </localActions>
         <localActions>
             <fullName>RLM_RTK_Treatment_Visit_Status</fullName>

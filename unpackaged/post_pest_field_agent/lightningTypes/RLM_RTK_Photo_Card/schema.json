@@ -1,0 +1,5 @@
+{
+  "title": "Verdant Photo Card",
+  "description": "A visit's findings, each with an Add photo button.",
+  "lightning:type": "@apexClassType/c__RLM_RTK_AgentPhotoCard$Card"
+}
